@@ -1,0 +1,23 @@
+{
+  "block.large_meals.mushroom_pot_pie_block": "蘑菇鸡肉馅饼",
+  "block.large_meals.omurice_block": "蛋包饭",
+  "block.large_meals.roasted_mutton_rack_block": "炙烤羊架",
+  "item.large_meals.chicken_curry": "咖喱鸡",
+  "item.large_meals.cod_deluxe": "豪华鳕鱼宴",
+  "item.large_meals.cooked_mutton_rack": "熟羊架",
+  "item.large_meals.hearty_lunch": "丰腴午宴",
+  "item.large_meals.mushroom_pot_pie": "蘑菇鸡肉馅饼切片",
+  "item.large_meals.omurice": "碗装蛋包饭",
+  "item.large_meals.pasta_with_mushroom_sauce": "蘑菇酱意面",
+  "item.large_meals.potato_soup": "马铃薯汤",
+  "item.large_meals.pufferfish_broth": "河豚鲜汤",
+  "item.large_meals.raw_mutton_rack": "生羊架",
+  "item.large_meals.red_soup": "罗宋汤",
+  "item.large_meals.rice_pudding": "米布丁",
+  "item.large_meals.roasted_mutton_rack": "盘装炙烤羊架",
+  "item.large_meals.sweet_berry_custard": "甜浆果蛋奶沙司",
+  "item.large_meals.tomato_egg_soup": "番茄蛋花汤",
+  "large_meals.advancement.get_mutton_rack": "宰羊屠夫",
+  "large_meals.advancement.get_mutton_rack.desc": "使用小刀从羊身上获取羊架",
+  "pack.large_meals.mod.description": "盛大席筵"
+}
