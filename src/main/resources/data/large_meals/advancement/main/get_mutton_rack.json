@@ -34,7 +34,7 @@
     "frame": "task",
     "hidden": false,
     "icon": {
-      "item": "large_meals:raw_mutton_rack"
+      "id": "large_meals:raw_mutton_rack"
     },
     "show_toast": true,
     "title": {
