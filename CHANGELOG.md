@@ -9,6 +9,32 @@ History before `1.21.1-1.0.2` is maintained by the original author at
 
 ## [Unreleased]
 
+## [1.21.1-1.0.3] - 2026-11-29
+
+Code-quality pass. No feature changes, and `gradlew runData` produces byte-identical output
+apart from nothing at all — every blockstate, item model, recipe, loot table, tag and lang file
+is unchanged.
+
+### Changed
+
+- The three feast blocks were three near-identical classes differing only by one voxel box each.
+  They now share `LMFeastBlock`, which takes the food volume and merges the tray shape itself.
+- Feast blocks no longer copy `Blocks.CAKE`, which is an unrelated block; they use the same
+  properties Farmer's Delight gives its own feasts. A placed tray now sounds and maps like wood
+  instead of wool.
+- Food values moved from `LMItems` into `LMFoods`. The nested class used to be named
+  `FoodValues`, hiding Farmer's Delight's class of the same name — the duration constants below
+  it looked locally defined while they were actually imported from FD.
+- The loot modifier provider no longer wraps `AddItemModifier` in a do-nothing subclass, and the
+  two identical condition lists are built by named helpers.
+- Renamed the recipe helper `simpleCookingRecipe` to `cookingVariant`; with a different signature
+  it shadowed the superclass method of the same name and made stack traces ambiguous.
+
+### Removed
+
+- A dead branch in the blockstate provider for feasts without leftovers. All three have
+  leftovers, and their leftover models are required by the JSON.
+
 ## [1.21.1-1.0.2] - 2026-11-29
 
 ### Fixed
