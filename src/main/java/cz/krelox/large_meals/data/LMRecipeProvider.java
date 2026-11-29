@@ -36,17 +36,17 @@ public class LMRecipeProvider extends RecipeProvider {
                 CampfireCookingRecipe::new, 600, LMItems.RAW_MUTTON_RACK, LMItems.COOKED_MUTTON_RACK, 0.35F);
 
         CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(LMItems.RAW_MUTTON_RACK),
-                        Ingredient.of(CommonTags.TOOLS_KNIFE), ModItems.MUTTON_CHOPS.get(), 4)
+                        Ingredient.of(CommonTags.Items.TOOLS_KNIFE), ModItems.MUTTON_CHOPS.get(), 4)
                 .save(recipeOutput);
         CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(LMItems.COOKED_MUTTON_RACK),
-                        Ingredient.of(CommonTags.TOOLS_KNIFE), ModItems.COOKED_MUTTON_CHOPS.get(), 4)
+                        Ingredient.of(CommonTags.Items.TOOLS_KNIFE), ModItems.COOKED_MUTTON_CHOPS.get(), 4)
                 .save(recipeOutput);
 
         CookingPotRecipeBuilder.cookingPotRecipe(LMItems.PUFFERFISH_BROTH, 1, 200, 1.0F)
                 .addIngredient(Items.PUFFERFISH)
                 .addIngredient(Items.POTATO)
                 .addIngredient(Items.BEETROOT)
-                .addIngredient(CommonTags.FOODS_ONION)
+                .addIngredient(CommonTags.Items.FOODS_ONION)
                 .addIngredient(Tags.Items.DRINKS_MILK)
                 .unlockedByAnyIngredient(Items.PUFFERFISH, Items.POTATO, Items.BEETROOT, ModItems.ONION.get(),
                         ModItems.MILK_BOTTLE.get(), Items.MILK_BUCKET)
@@ -55,52 +55,52 @@ public class LMRecipeProvider extends RecipeProvider {
 
         CookingPotRecipeBuilder.cookingPotRecipe(LMItems.POTATO_SOUP, 1, 200, 1.0F)
                 .addIngredient(Items.POTATO, 2)
-                .addIngredient(CommonTags.FOODS_ONION)
+                .addIngredient(CommonTags.Items.FOODS_ONION)
                 .addIngredient(Tags.Items.DRINKS_MILK)
                 .unlockedByAnyIngredient(Items.POTATO, ModItems.ONION.get(), ModItems.MILK_BOTTLE.get(), Items.MILK_BUCKET)
                 .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
                 .save(recipeOutput);
 
         CookingPotRecipeBuilder.cookingPotRecipe(LMItems.RED_SOUP, 1, 200, 1.0F)
-                .addIngredient(CommonTags.FOODS_TOMATO)
+                .addIngredient(CommonTags.Items.FOODS_TOMATO)
                 .addIngredient(Items.BEETROOT)
-                .addIngredient(CommonTags.FOODS_ONION)
+                .addIngredient(CommonTags.Items.FOODS_ONION)
                 .unlockedByAnyIngredient(ModItems.TOMATO.get(), Items.BEETROOT, ModItems.ONION.get())
                 .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
                 .save(recipeOutput);
 
         CookingPotRecipeBuilder.cookingPotRecipe(LMItems.TOMATO_EGG_SOUP, 1, 200, 1.0F)
-                .addIngredient(CommonTags.FOODS_TOMATO)
+                .addIngredient(CommonTags.Items.FOODS_TOMATO)
                 .addIngredient(Tags.Items.EGGS)
-                .addIngredient(CommonTags.FOODS_ONION)
+                .addIngredient(CommonTags.Items.FOODS_ONION)
                 .unlockedByAnyIngredient(ModItems.TOMATO.get(), Items.EGG, ModItems.ONION.get())
                 .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
                 .save(recipeOutput);
 
         CookingPotRecipeBuilder.cookingPotRecipe(LMItems.COD_DELUXE, 1, 200, 1.0F)
-                .addIngredient(CommonTags.FOODS_RAW_COD)
+                .addIngredient(CommonTags.Items.FOODS_RAW_COD)
                 .addIngredient(Items.BEETROOT)
-                .addIngredient(CommonTags.CROPS_RICE)
-                .addIngredient(CommonTags.FOODS_TOMATO)
+                .addIngredient(CommonTags.Items.CROPS_RICE)
+                .addIngredient(CommonTags.Items.FOODS_TOMATO)
                 .unlockedByAnyIngredient(Items.COD, Items.BEETROOT, ModItems.RICE.get(), ModItems.TOMATO.get())
                 .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
                 .save(recipeOutput);
 
         CookingPotRecipeBuilder.cookingPotRecipe(LMItems.HEARTY_LUNCH, 1, 200, 1.0F)
-                .addIngredient(CommonTags.FOODS_RAW_BACON)
-                .addIngredient(CommonTags.FOODS_RAW_BACON)
-                .addIngredient(CommonTags.CROPS_RICE)
-                .addIngredient(CommonTags.FOODS_CABBAGE)
+                .addIngredient(CommonTags.Items.FOODS_RAW_BACON)
+                .addIngredient(CommonTags.Items.FOODS_RAW_BACON)
+                .addIngredient(CommonTags.Items.CROPS_RICE)
+                .addIngredient(CommonTags.Items.FOODS_CABBAGE)
                 .addIngredient(Items.CARROT)
-                .addIngredient(CommonTags.FOODS_ONION)
+                .addIngredient(CommonTags.Items.FOODS_ONION)
                 .unlockedByAnyIngredient(ModItems.BACON.get(), ModItems.RICE.get(), ModItems.CABBAGE.get(),
                         ModItems.CABBAGE_LEAF.get(), Items.CARROT, ModItems.ONION.get())
                 .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
                 .save(recipeOutput);
 
         CookingPotRecipeBuilder.cookingPotRecipe(LMItems.CHICKEN_CURRY, 1, 200, 1.0F)
-                .addIngredient(CommonTags.FOODS_RAW_CHICKEN)
-                .addIngredient(CommonTags.FOODS_ONION)
+                .addIngredient(CommonTags.Items.FOODS_RAW_CHICKEN)
+                .addIngredient(CommonTags.Items.FOODS_ONION)
                 .addIngredient(Tags.Items.DRINKS_MILK)
                 .addIngredient(ModItems.TOMATO_SAUCE.get())
                 .unlockedByAnyIngredient(Items.CHICKEN, ModItems.CHICKEN_CUTS.get(), ModItems.ONION.get(),
@@ -112,20 +112,20 @@ public class LMRecipeProvider extends RecipeProvider {
                 .addIngredient(Items.BROWN_MUSHROOM)
                 .addIngredient(Items.BROWN_MUSHROOM)
                 .addIngredient(Tags.Items.DRINKS_MILK)
-                .addIngredient(CommonTags.FOODS_ONION)
-                .addIngredient(CommonTags.FOODS_PASTA)
+                .addIngredient(CommonTags.Items.FOODS_ONION)
+                .addIngredient(CommonTags.Items.FOODS_PASTA)
                 .unlockedByAnyIngredient(Items.BROWN_MUSHROOM, ModItems.MILK_BOTTLE.get(), Items.MILK_BUCKET,
                         ModItems.ONION.get(), ModItems.RAW_PASTA.get())
                 .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
                 .save(recipeOutput);
 
         CookingPotRecipeBuilder.cookingPotRecipe(LMItems.OMURICE_BLOCK, 1, 250, 1.5F)
-                .addIngredient(CommonTags.CROPS_RICE)
-                .addIngredient(CommonTags.FOODS_RAW_CHICKEN)
+                .addIngredient(CommonTags.Items.CROPS_RICE)
+                .addIngredient(CommonTags.Items.FOODS_RAW_CHICKEN)
                 .addIngredient(Tags.Items.EGGS)
                 .addIngredient(Tags.Items.DRINKS_MILK)
                 .addIngredient(Items.CARROT)
-                .addIngredient(CommonTags.FOODS_CABBAGE)
+                .addIngredient(CommonTags.Items.FOODS_CABBAGE)
                 .unlockedByAnyIngredient(ModItems.RICE.get(), Items.CHICKEN, ModItems.CHICKEN_CUTS.get(), Items.EGG,
                         ModItems.MILK_BOTTLE.get(), Items.MILK_BUCKET, Items.CARROT, ModItems.CABBAGE.get(), ModItems.CABBAGE_LEAF.get())
                 .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
@@ -133,9 +133,9 @@ public class LMRecipeProvider extends RecipeProvider {
 
         CookingPotRecipeBuilder.cookingPotRecipe(LMItems.MUSHROOM_POT_PIE_BLOCK, 1, 250, 1.5F)
                 .addIngredient(ModItems.BROWN_MUSHROOM_COLONY.get())
-                .addIngredient(CommonTags.FOODS_RAW_CHICKEN)
+                .addIngredient(CommonTags.Items.FOODS_RAW_CHICKEN)
                 .addIngredient(Items.CARROT)
-                .addIngredient(CommonTags.FOODS_CABBAGE)
+                .addIngredient(CommonTags.Items.FOODS_CABBAGE)
                 .addIngredient(Tags.Items.DRINKS_MILK)
                 .addIngredient(ModItems.PIE_CRUST.get())
                 .unlockedByAnyIngredient(ModItems.BROWN_MUSHROOM_COLONY.get(), Items.CHICKEN, ModItems.CHICKEN_CUTS.get(), Items.CARROT,
@@ -163,7 +163,7 @@ public class LMRecipeProvider extends RecipeProvider {
                 .save(recipeOutput);
 
         CookingPotRecipeBuilder.cookingPotRecipe(LMItems.RICE_PUDDING, 1, 200, 1.0F)
-                .addIngredient(CommonTags.CROPS_RICE)
+                .addIngredient(CommonTags.Items.CROPS_RICE)
                 .addIngredient(Tags.Items.DRINKS_MILK)
                 .addIngredient(Items.SUGAR)
                 .unlockedByAnyIngredient(ModItems.RICE.get(), ModItems.MILK_BOTTLE.get(), Items.MILK_BUCKET)
