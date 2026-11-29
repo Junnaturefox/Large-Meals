@@ -33,7 +33,7 @@ public class LargeMeals {
         LMBlocks.BLOCKS.register(modEventBus);
     }
 
-    public void dataSetup(GatherDataEvent event) {
+    private void dataSetup(GatherDataEvent event) {
         var generator = event.getGenerator();
         var fileHelper = event.getExistingFileHelper();
         var lookupProvider = event.getLookupProvider();

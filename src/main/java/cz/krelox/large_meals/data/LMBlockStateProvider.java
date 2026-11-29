@@ -3,7 +3,6 @@ package cz.krelox.large_meals.data;
 import cz.krelox.large_meals.LargeMeals;
 import cz.krelox.large_meals.block.LMBlocks;
 import net.minecraft.data.PackOutput;
-import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
@@ -24,17 +23,17 @@ public class LMBlockStateProvider extends BlockStateProvider {
         feastBlock(LMBlocks.ROASTED_MUTTON_RACK_BLOCK);
     }
 
+    /**
+     * Models are named after the number of portions eaten: stage0 is untouched, stage3 is the last
+     * portion left. Serving 0 has its own leftover model, because every feast in this mod leaves
+     * the empty tray behind instead of disappearing.
+     */
     public void feastBlock(DeferredBlock<? extends FeastBlock> deferredBlock) {
         var block = deferredBlock.get();
+        var servingsProperty = block.getServingsProperty();
         getVariantBuilder(block).forAllStates(state -> {
-            IntegerProperty servingsProperty = block.getServingsProperty();
             int servings = state.getValue(servingsProperty);
-
-            String suffix = "_stage" + (block.getMaxServings() - servings);
-
-            if (servings == 0) {
-                suffix = block.hasLeftovers ? "_leftover" : "_stage" + (servingsProperty.getPossibleValues().toArray().length - 2);
-            }
+            String suffix = servings == 0 ? "_leftover" : "_stage" + (block.getMaxServings() - servings);
 
             return ConfiguredModel.builder()
                     .modelFile(models().getExistingFile(deferredBlock.getId().withSuffix(suffix)))

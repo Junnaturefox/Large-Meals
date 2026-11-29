@@ -30,7 +30,10 @@ public class LMBlockLoot extends BlockLootSubProvider {
         add(LMBlocks.ROASTED_MUTTON_RACK_BLOCK.get(), this::createFeastDrops);
     }
 
-    public LootTable.Builder createFeastDrops(Block block) {
+    /**
+     * A full feast drops itself, otherwise the tray it was served from leaves a bowl behind.
+     */
+    private LootTable.Builder createFeastDrops(Block block) {
         return LootTable.lootTable()
                 .withPool(LootPool.lootPool().name("pool1").setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(block))
                         .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)

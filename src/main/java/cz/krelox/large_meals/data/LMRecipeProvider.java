@@ -30,9 +30,9 @@ public class LMRecipeProvider extends RecipeProvider {
                         LMItems.COOKED_MUTTON_RACK, 0.35F, 200)
                 .unlockedBy(getHasName(LMItems.RAW_MUTTON_RACK), has(LMItems.RAW_MUTTON_RACK))
                 .save(recipeOutput);
-        simpleCookingRecipe(recipeOutput, "smoking", RecipeSerializer.SMOKING_RECIPE,
+        cookingVariant(recipeOutput, "smoking", RecipeSerializer.SMOKING_RECIPE,
                 SmokingRecipe::new, 100, LMItems.RAW_MUTTON_RACK, LMItems.COOKED_MUTTON_RACK, 0.35F);
-        simpleCookingRecipe(recipeOutput, "campfire_cooking", RecipeSerializer.CAMPFIRE_COOKING_RECIPE,
+        cookingVariant(recipeOutput, "campfire_cooking", RecipeSerializer.CAMPFIRE_COOKING_RECIPE,
                 CampfireCookingRecipe::new, 600, LMItems.RAW_MUTTON_RACK, LMItems.COOKED_MUTTON_RACK, 0.35F);
 
         CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(LMItems.RAW_MUTTON_RACK),
@@ -171,7 +171,7 @@ public class LMRecipeProvider extends RecipeProvider {
                 .save(recipeOutput);
     }
 
-    protected static <T extends AbstractCookingRecipe> void simpleCookingRecipe(
+    protected static <T extends AbstractCookingRecipe> void cookingVariant(
             RecipeOutput recipeOutput, String cookingMethod, RecipeSerializer<T> cookingSerializer,
             AbstractCookingRecipe.Factory<T> recipeFactory, int cookingTime, ItemLike material, ItemLike result, float experience) {
         var builder = SimpleCookingRecipeBuilder.generic(Ingredient.of(material), RecipeCategory.FOOD, result, experience, cookingTime, cookingSerializer, recipeFactory)

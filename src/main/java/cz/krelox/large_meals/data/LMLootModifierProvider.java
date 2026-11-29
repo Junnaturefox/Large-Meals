@@ -19,6 +19,10 @@ import vectorwing.farmersdelight.common.tag.CommonTags;
 
 import java.util.concurrent.CompletableFuture;
 
+/**
+ * Butchering a sheep with a knife drops a rack of mutton: raw normally, cooked if the sheep was
+ * burning when it died.
+ */
 public class LMLootModifierProvider extends GlobalLootModifierProvider {
     public LMLootModifierProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
         super(output, registries, LargeMeals.MOD_ID);
@@ -26,21 +30,26 @@ public class LMLootModifierProvider extends GlobalLootModifierProvider {
 
     @Override
     protected void start() {
-        add("scavenging_cooked_mutton_rack_from_sheep", new LMAddItemModifier(new LootItemCondition[]{
-                LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.DIRECT_ATTACKER, EntityPredicate.Builder.entity().equipment(EntityEquipmentPredicate.Builder.equipment().mainhand(ItemPredicate.Builder.item().of(CommonTags.Items.TOOLS_KNIFE)))).build(),
-                LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.THIS, EntityPredicate.Builder.entity().flags(EntityFlagsPredicate.Builder.flags().setOnFire(true))).build(),
-                LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.THIS, EntityPredicate.Builder.entity().of(EntityType.SHEEP)).build()
-        }, LMItems.COOKED_MUTTON_RACK.get(), 1));
-        add("scavenging_raw_mutton_rack_from_sheep", new LMAddItemModifier(new LootItemCondition[]{
-                LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.DIRECT_ATTACKER, EntityPredicate.Builder.entity().equipment(EntityEquipmentPredicate.Builder.equipment().mainhand(ItemPredicate.Builder.item().of(CommonTags.Items.TOOLS_KNIFE)))).build(),
-                LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.THIS, EntityPredicate.Builder.entity().flags(EntityFlagsPredicate.Builder.flags().setOnFire(false))).build(),
-                LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.THIS, EntityPredicate.Builder.entity().of(EntityType.SHEEP)).build()
-        }, LMItems.RAW_MUTTON_RACK.get(), 1));
+        add("scavenging_cooked_mutton_rack_from_sheep", rackFromSheep(LMItems.COOKED_MUTTON_RACK.get(), true));
+        add("scavenging_raw_mutton_rack_from_sheep", rackFromSheep(LMItems.RAW_MUTTON_RACK.get(), false));
     }
 
-    public static class LMAddItemModifier extends AddItemModifier {
-        public LMAddItemModifier(LootItemCondition[] conditions, Item item, int count) {
-            super(conditions, item, count);
-        }
+    private static AddItemModifier rackFromSheep(Item rack, boolean burning) {
+        return new AddItemModifier(new LootItemCondition[]{
+                killedByKnife(),
+                thisEntity(EntityPredicate.Builder.entity()
+                        .flags(EntityFlagsPredicate.Builder.flags().setOnFire(burning))),
+                thisEntity(EntityPredicate.Builder.entity().of(EntityType.SHEEP))
+        }, rack, 1);
+    }
+
+    private static LootItemCondition killedByKnife() {
+        return LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.DIRECT_ATTACKER,
+                EntityPredicate.Builder.entity().equipment(EntityEquipmentPredicate.Builder.equipment()
+                        .mainhand(ItemPredicate.Builder.item().of(CommonTags.Items.TOOLS_KNIFE)))).build();
+    }
+
+    private static LootItemCondition thisEntity(EntityPredicate.Builder predicate) {
+        return LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.THIS, predicate).build();
     }
 }
