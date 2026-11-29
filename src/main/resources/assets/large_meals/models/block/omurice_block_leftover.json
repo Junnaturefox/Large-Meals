@@ -1,7 +1,8 @@
 {
+	"render_type": "minecraft:cutout",
 	"credit": "Made with Blockbench",
 	"textures": {
-		"tray_bottom": "farmersdelight:block/tray_bottom",
+		"tray_bottom": "large_meals:block/tray_bottom",
 		"particle": "large_meals:block/tray_omurice_leftover",
 		"tray_omurice_leftover": "large_meals:block/tray_omurice_leftover"
 	},

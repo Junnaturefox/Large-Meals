@@ -1,12 +1,13 @@
 {
+	"render_type": "minecraft:cutout",
 	"credit": "Made with Blockbench",
 	"parent": "block/block",
 	"textures": {
 		"4": "large_meals:block/roasted_mutton_rack_block",
 		"5": "large_meals:block/tray_roasted_mutton_rack",
 		"particle": "large_meals:block/roasted_mutton_rack_block",
-		"bone": "farmersdelight:block/honey_glazed_ham_bone",
-		"tray_side": "farmersdelight:block/tray_bottom"
+		"bone": "large_meals:block/bone",
+		"tray_side": "large_meals:block/tray_bottom"
 	},
 	"elements": [
 		{

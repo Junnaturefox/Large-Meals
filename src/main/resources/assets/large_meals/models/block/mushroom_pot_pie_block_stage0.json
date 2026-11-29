@@ -1,11 +1,12 @@
 {
+	"render_type": "minecraft:cutout",
 	"credit": "Made with Blockbench",
 	"parent": "block/block",
 	"textures": {
 		"2": "large_meals:block/pot_pie_side",
 		"3": "large_meals:block/mushroom_pot_pie_top",
-		"tray_top": "farmersdelight:block/tray_top",
-		"tray_side": "farmersdelight:block/tray_bottom",
+		"tray_top": "large_meals:block/tray_top",
+		"tray_side": "large_meals:block/tray_bottom",
 		"particle": "large_meals:block/mushroom_pot_pie_top"
 	},
 	"elements": [
